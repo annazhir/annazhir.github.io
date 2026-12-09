@@ -1,0 +1,35 @@
+@font-face{font-family:RobotoFlex;src:url('steps/assets/roboto-flex.ttf') format('truetype');font-weight:100 1000;font-stretch:25% 151%;font-display:swap}
+.fitness-art{display:block;position:relative;width:100%;height:100%;aspect-ratio:653/490;container-type:inline-size;overflow:hidden;background:#160e0d;color:#fff;text-align:left;font-family:RobotoFlex,Arial,sans-serif;font-weight:500;line-height:normal;font-optical-sizing:none;font-variation-settings:'GRAD' 100,'XOPQ' 100,'XTRA' 468,'YOPQ' 79,'YTAS' 750,'YTDE' -203,'YTFI' 738,'YTLC' 514,'YTUC' 712,'wdth' 151;isolation:isolate}
+.fitness-art .fitness-runner{position:absolute;width:146.18%;height:259.74%;max-width:none;left:-41.79%;top:-81.51%;object-fit:fill;pointer-events:none}
+.fitness-widget{position:absolute;display:block;background:#000;border:.0933cqw solid #fff;border-radius:7.46554cqw;overflow:hidden;top:50%;transform:translateY(-50%)}
+.fitness-step{left:7.04441%;width:29.86217%;height:44.77041%;margin-top:-.04747cqw;box-shadow:inset 0 .18668cqw 4.11531cqw #ff440080,inset 0 .18668cqw 1.53047cqw #f40,inset 0 -.74655cqw 1.53047cqw #f40,inset 0 -19.41041cqw 9.33201cqw -8.58545cqw #ff6a00,inset 0 -18.01057cqw 9.33201cqw 3.82603cqw #ff3700}
+.fitness-step-title{position:absolute;top:7.7778%;width:100%;text-align:center;font-size:2.053cqw;color:#fffc}
+.fitness-ring{position:absolute;left:10.313%;top:20.277%;width:79.6877%;aspect-ratio:1}
+.fitness-ring>img{width:100%;height:auto}
+.fitness-arc{position:absolute;inset:0;mask-image:conic-gradient(#000 0deg var(--angle,204.732deg),transparent var(--angle,204.732deg) 360deg);-webkit-mask-image:conic-gradient(#000 0deg var(--angle,204.732deg),transparent var(--angle,204.732deg) 360deg)}
+.fitness-arc img{position:absolute;left:27.98%;width:72.025%;height:auto}
+.fitness-step-values{position:absolute;top:47.5%;left:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:.18668cqw}
+.fitness-steps,.fitness-bpm{font-size:4.66596cqw;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.05cqw}
+.fitness-goal{font-size:2.053cqw;color:#fff9;white-space:nowrap;letter-spacing:-.04cqw}
+.fitness-heart{left:40.42879%;width:52.5268%;height:44.69388%;margin-top:-.07657cqw;box-shadow:inset 0 .18668cqw 4.11531cqw #ff440080,inset 0 .18668cqw 1.53047cqw #ff440080,inset 0 -.74655cqw 4.74732cqw #ff440080,inset 0 -19.41041cqw 9.33201cqw -15.62021cqw #ff6a0080,inset 0 -18.01057cqw 9.33201cqw -15.00766cqw #ff370080}
+.fitness-heart-values{position:absolute;left:8.74636%;top:12.78539%;display:flex;flex-direction:column;gap:1.83767cqw}
+.fitness-heart-title{font-size:2.053cqw;color:#fffc}
+.fitness-heart-reading{display:flex;align-items:baseline;gap:.7657cqw}
+.fitness-unit{font-size:1.83767cqw;color:#fffc}
+.fitness-chart{position:absolute;left:-2.8061%;top:61.0208%;width:107.3216%;height:17.7905%;pointer-events:none}
+.fitness-chart object,.fitness-chart .fitness-chart-visual{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.fitness-chart object{opacity:0}
+.fitness-marker{position:absolute;left:59.038%;top:61.872%;width:0;height:0;pointer-events:none}
+.fitness-dot{position:absolute;width:1.37825cqw!important;height:1.37825cqw!important;max-width:none;left:-.68913cqw;top:-.68913cqw}
+.fitness-glow{position:absolute;width:5.0536cqw!important;height:5.0536cqw!important;max-width:none;left:-2.5268cqw;top:-2.5268cqw}
+.fitness-guide{position:absolute;left:0;top:0;width:12.8637cqw!important;height:.15314cqw!important;max-width:none;transform-origin:0 50%;transform:rotate(90deg)}
+.concept:hover .fitness-art img{filter:none}
+.image-dialog figure>.fitness-art{width:min(900px,calc(94vw - 32px),calc(70dvh * 653 / 490));height:auto;border-radius:20px}
+.image-dialog figure>img[hidden]{display:none}
+
+/* A responsive DOM cursor keeps the same proportions on smaller desktop screens. */
+:root{--cursor-size:clamp(56px,7.23vw,104px)}
+.case-cursor{width:var(--cursor-size);height:var(--cursor-size);background:#007cff29;backdrop-filter:blur(4px)}
+.case-cursor img{width:38.46%;height:38.46%;transform:rotate(var(--cursor-rotation,0deg))}
+@media(min-width:761px) and (hover:hover) and (pointer:fine){.project,.gallery-edge:not(:disabled){cursor:none!important}.case-cursor.is-visible{display:flex}.footer{padding-bottom:var(--footer-bottom-space,40px)}}
+@media(max-width:760px),(hover:none),(pointer:coarse){.case-cursor{display:none!important}.project{cursor:auto}.fitness-arc{--angle:204.732deg!important}}
