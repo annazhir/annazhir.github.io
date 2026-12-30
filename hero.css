@@ -107,3 +107,14 @@
 /* Publication fixes: fit narrow headings and short mobile viewports only. */
 @media(max-width:359px){.hero-copy{min-width:0;grid-template-columns:minmax(0,1fr)}.hero-copy h1{font-size:22px;letter-spacing:-.7px}}
 @media(max-width:760px) and (max-height:740px){.hero{min-height:600px;height:100svh}.hero-story{top:46%;grid-template-rows:76px 152px 164px;gap:14px}.hero-copy{grid-template-rows:72px 64px;gap:12px}.hero-copy h1{line-height:36px}.hero-copy p{line-height:21px}.hero-controls{bottom:20px}}
+
+/* Experience: company, position and dates, specialisms, contribution. */
+.hero-brand span{font-size:15px}
+.job{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.34fr);gap:32px;align-items:start}
+.job-details{min-width:0}.job-role{font-size:18px;line-height:28px;color:var(--ink)}
+.job-details .period{margin-top:4px}
+.job-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;align-content:start;align-items:start;gap:8px;min-width:0}
+.job-tags li{max-width:100%;padding:8px 12px;border-radius:80px;background:#0000000f;color:#3a3a3a;font-size:14px;line-height:16px;overflow-wrap:anywhere}
+@media(min-width:1001px) and (max-width:1279px){.job{grid-template-columns:minmax(0,.56fr) minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.34fr);gap:24px}}
+@media(min-width:761px) and (max-width:1000px){.job{grid-template-columns:minmax(120px,1fr) minmax(200px,2fr);gap:12px 24px}.job-tags{grid-column:1}.job-description{grid-column:2;grid-row:2}.job-details{grid-column:2;grid-row:1}}
+@media(max-width:760px){.job{display:flex;flex-direction:column;align-items:stretch;gap:12px}.job-role{font-size:16px;line-height:24px}.job-tags li{font-size:13px;line-height:18px;padding:6px 10px}}
