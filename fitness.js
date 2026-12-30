@@ -127,9 +127,12 @@
   const stage=document.querySelector('.concept-stage');
   const strip=document.querySelector('.concept-gallery');
   const hide=()=>{cursor.classList.remove('is-visible');stage?.removeAttribute('data-cursor-dir');};
-  document.addEventListener('pointermove',event=>{
-    if(!desktop.matches || event.pointerType!=='mouse'){hide();return;}
-    const project=event.target.closest('.project');
+  const pointer={x:0,y:0,active:false};
+  let cursorFrame=0;
+  function updateCursor(target){
+    if(!desktop.matches||!pointer.active){hide();return;}
+    const event={clientX:pointer.x,clientY:pointer.y};
+    const project=target?.closest('.project');
     if(project){
       stage?.removeAttribute('data-cursor-dir');
       cursor.classList.add('is-project');cursor.classList.remove('is-gallery');
@@ -137,18 +140,29 @@
       cursor.style.setProperty('--cursor-rotation','0deg');cursor.classList.add('is-visible');return;
     }
     cursor.classList.remove('is-project');cursor.classList.add('is-gallery');
-    const target=event.target.closest('.concept-stage');
-    if(!target||!strip||strip.classList.contains('is-dragging')){hide();return;}
-    const rect=target.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width;
+    const galleryStage=target?.closest('.concept-stage');
+    if(!galleryStage||!strip||strip.classList.contains('is-dragging')){hide();return;}
+    const rect=galleryStage.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width;
     const direction=x<.18&&strip.scrollLeft>2?-1:x>.82&&strip.scrollLeft<strip.scrollWidth-strip.clientWidth-2?1:0;
     if(!direction){hide();return;}
-    target.dataset.cursorDir=direction<0?'left':'right';
+    galleryStage.dataset.cursorDir=direction<0?'left':'right';
     cursor.style.left=`${event.clientX}px`;cursor.style.top=`${event.clientY}px`;
     cursor.style.setProperty('--cursor-rotation',direction<0?'-135deg':'45deg');
     cursor.classList.add('is-visible');
+  }
+  document.addEventListener('pointermove',event=>{
+    pointer.active=event.pointerType==='mouse';pointer.x=event.clientX;pointer.y=event.clientY;
+    updateCursor(event.target);
   },{passive:true});
-  document.addEventListener('pointerleave',hide);
-  window.addEventListener('blur',hide);
-  window.addEventListener('scroll',hide,{passive:true});
-  desktop.addEventListener('change',hide);
+  function clearPointer(){pointer.active=false;hide();}
+  function refreshCursor(){
+    if(cursorFrame)return;
+    cursorFrame=requestAnimationFrame(()=>{cursorFrame=0;updateCursor(document.elementFromPoint(pointer.x,pointer.y));});
+  }
+  document.addEventListener('pointerleave',clearPointer);
+  window.addEventListener('blur',clearPointer);
+  // Re-evaluate the card under the stationary pointer while page or gallery scrolls.
+  window.addEventListener('scroll',refreshCursor,{passive:true,capture:true});
+  window.addEventListener('resize',refreshCursor,{passive:true});
+  desktop.addEventListener('change',clearPointer);
 })();
