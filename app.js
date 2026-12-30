@@ -1,99 +1,15 @@
-'use strict';
-const links = window.PORTFOLIO_LINKS || {};
-const safeLink = value => {
-  if (!value) return null;
-  try { const url = new URL(value, location.href); return ['https:', 'http:'].includes(url.protocol) && (url.origin === location.origin || url.protocol === 'https:') ? url.href : null; } catch { return null; }
-};
-for (const button of document.querySelectorAll('[data-contact]')) {
-  const key = button.dataset.contact;
-  const href = safeLink(links[key]);
-  if (!href) continue;
-  const anchor = document.createElement('a');
-  anchor.className = button.className;
-  anchor.textContent = button.textContent;
-  anchor.href = href;
-  anchor.dataset.contact = key;
-  if (key === 'cv') anchor.setAttribute('download', 'Анна Жир — CV.pdf');
-  else { anchor.target = '_blank'; anchor.rel = 'noopener noreferrer'; }
-  button.replaceWith(anchor);
-}
-for (const card of document.querySelectorAll('[data-project]')) {
-  const href = safeLink(links[card.dataset.project]);
-  if (!href) continue;
-  if (card.tagName === 'A') { card.href = href; continue; }
-  const anchor = document.createElement('a');
-  for (const attr of card.attributes) anchor.setAttribute(attr.name, attr.value);
-  anchor.href = href; anchor.target = '_blank'; anchor.rel = 'noopener noreferrer';
-  anchor.setAttribute('aria-label', `${card.querySelector('h2').textContent}. Читать кейс в новой вкладке`);
-  anchor.append(...card.childNodes); card.replaceWith(anchor);
-}
-const gallery = document.querySelector('.concept-gallery');
-const previousConcept = document.querySelector('.gallery-prev');
-const nextConcept = document.querySelector('.gallery-next');
-const galleryBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-function updateGalleryEdges() {
-  previousConcept.disabled = gallery.scrollLeft <= 2;
-  nextConcept.disabled = gallery.scrollLeft >= gallery.scrollWidth - gallery.clientWidth - 2;
-}
-function moveGallery(direction) {
-  const step = gallery.querySelector('.concept').getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).gap);
-  gallery.scrollBy({left: direction * step, behavior: galleryBehavior()});
-}
-previousConcept.addEventListener('click', () => moveGallery(-1));
-nextConcept.addEventListener('click', () => moveGallery(1));
-gallery.addEventListener('scroll', updateGalleryEdges, {passive:true});
-new ResizeObserver(updateGalleryEdges).observe(gallery);
-updateGalleryEdges();
-gallery.addEventListener('keydown', event => {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-  event.preventDefault();
-  const step = gallery.querySelector('.concept').getBoundingClientRect().width + parseFloat(getComputedStyle(gallery).gap);
-  gallery.scrollBy({ left: event.key === 'ArrowRight' ? step : -step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-});
-// Wheel over the gallery moves the strip only while there are more slides in that direction.
-gallery.addEventListener('wheel', event => {
-  if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-  const max = gallery.scrollWidth - gallery.clientWidth;
-  if (max < 1 || (event.deltaY < 0 && gallery.scrollLeft <= 0) || (event.deltaY > 0 && gallery.scrollLeft >= max - 1)) return;
-  event.preventDefault(); gallery.scrollLeft += event.deltaY;
-}, { passive: false });
-const dialog = document.querySelector('.image-dialog');
-const dialogImage = dialog.querySelector('figure img');
-let opener;
-for (const button of document.querySelectorAll('.concept')) button.addEventListener('click', () => {
-  opener = button;
-  dialog.querySelector('.fitness-art')?.remove();
-  const fitness = button.querySelector('.fitness-art');
-  dialogImage.hidden = Boolean(fitness);
-  if (fitness) {
-    dialogImage.removeAttribute('src');
-    const art = fitness.cloneNode(true);
-    dialog.querySelector('figure').prepend(art);
-    document.dispatchEvent(new CustomEvent('fitness:mount', {detail: art}));
-  } else {
-    dialogImage.src = button.dataset.image;
-    dialogImage.alt = button.querySelector('img').alt;
-  }
-  document.querySelector('#image-caption').textContent = button.dataset.caption;
-  dialog.showModal();
-});
-dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close(); } });
-dialog.addEventListener('close', () => { dialog.querySelector('.fitness-art')?.remove(); opener?.focus({ preventScroll: true }); });
-
-// At the end of the page, the footer arrow aligns with the sticky CV button.
-const profile = document.querySelector('.profile');
-const footer = document.querySelector('.footer');
-const caption = document.querySelector('.footer-caption');
-function alignFooter() {
-  if (matchMedia('(max-width:760px)').matches) { footer.style.removeProperty('--footer-bottom-space'); return; }
-  const contact = profile.querySelector('[data-contact="cv"]');
-  const relativeCenter = contact.getBoundingClientRect().top - profile.getBoundingClientRect().top + contact.offsetHeight / 2;
-  const stickyTop = parseFloat(getComputedStyle(profile).top);
-  const pageBottom = parseFloat(getComputedStyle(document.querySelector('.page')).paddingBottom);
-  const bottom = innerHeight - pageBottom - stickyTop - relativeCenter - caption.offsetHeight / 2;
-  footer.style.setProperty('--footer-bottom-space', `${Math.max(32, bottom)}px`);
-}
-new ResizeObserver(alignFooter).observe(profile);
-window.addEventListener('resize', alignFooter, {passive:true});
-document.fonts.ready.then(alignFooter);
+(() => {
+const portrait=document.querySelector('.hero-portrait');
+const ring=document.createElementNS('http://www.w3.org/2000/svg','svg');ring.setAttribute('viewBox','0 0 120 120');ring.setAttribute('aria-hidden','true');ring.classList.add('portrait-wave');
+for(let j=0;j<4;j++){let d='';for(let i=0;i<=180;i++){const a=i/180*Math.PI*2,r=51+Math.sin(a*3+j*1.6)*1.8+Math.cos(a*5+j)*.8;d+=(i?'L':'M')+(60+Math.cos(a)*r).toFixed(2)+' '+(60+Math.sin(a)*r).toFixed(2)}const p=document.createElementNS(ring.namespaceURI,'path');p.setAttribute('d',d+'Z');p.style.setProperty('--ring',j);ring.appendChild(p)}portrait.appendChild(ring);
+const slides=[
+ ['Проектирую web-<br> и mobile-сервисы','С 2022 года создаю интерфейсы<br> для бизнеса и пользователей.'],
+ ['Веду проекты<br> от задачи до реализации','Разбираюсь в требованиях, предлагаю решения<br> и проверяю, как они работают в разработке.'],
+ ['Замечаю то,<br> что стоит переосмыслить','В процессе редизайна нахожу проблемы в сценариях<br> и предлагаю, как их исправить.'],
+ ['Думаю об экранах<br> как о единой системе','Работаю с компонентами и переменными,<br> развиваю и поддерживаю дизайн-системы.']
+];
+const hero=document.querySelector('.hero'),story=hero.querySelector('.hero-story'),copy=hero.querySelector('.hero-copy'),dots=[...hero.querySelectorAll('.hero-dot')],reduced=matchMedia('(prefers-reduced-motion:reduce)');let current=0,timer;
+function select(index){const next=(index+slides.length)%slides.length;if(next===current)return;current=next;dots.forEach((b,i)=>{b.classList.toggle('active',i===current);if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});window.setWaveScene?.(current);copy.classList.add('changing');clearTimeout(timer);timer=setTimeout(()=>{hero.querySelector('#hero-title').innerHTML=slides[current][0];hero.querySelector('#hero-description').innerHTML=slides[current][1];copy.classList.remove('changing')},reduced.matches?0:220)}
+dots.forEach((b,i)=>b.addEventListener('click',()=>select(i)));hero.querySelector('#previous').addEventListener('click',()=>select(current-1));hero.querySelector('#next').addEventListener('click',()=>select(current+1));hero.querySelector('.hero-brand').addEventListener('click',()=>select(0));
+hero.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();select(current+(e.key==='ArrowRight'?1:-1))}});let x=0;hero.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX},{passive:true});hero.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-x;if(Math.abs(delta)>65)select(current+(delta<0?1:-1))},{passive:true});document.addEventListener('touchstart',()=>{},{passive:true});
+})();

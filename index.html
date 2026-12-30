@@ -6,51 +6,26 @@
   <meta name="theme-color" content="#0a0a0a">
   <meta name="description" content="Анна Жир — UX/UI-дизайнер. Проектирую web- и mobile-сервисы для бизнеса и пользователей. Проекты, концепции и опыт работы.">
   <title>Анна Жир — UX/UI-дизайнер</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/cursor.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/inter-medium.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fitness.css">
   <script src="content.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="portfolio-app.js" defer></script>
   <script src="fitness.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#projects">Перейти к проектам</a>
-  <div class="page">
-    <header class="header">
-      <a class="brand" href="#top" aria-label="Анна Жир — в начало"><span class="brand-desktop">UX/UI designer</span><span class="brand-mobile">UX/UI</span></a>
-      <nav aria-label="Основная навигация"><a href="#projects">Проекты</a><a href="#experience">Опыт</a><a href="#contacts">Контакты</a></nav>
-    </header>
-    <div class="layout" id="top">
-      <aside class="profile" aria-label="Обо мне">
-        <div class="identity"><img class="portrait" src="assets/portrait.jpg" width="160" height="160" alt="Анна Жир" fetchpriority="high"><div class="identity-text"><p class="name">Анна Жир</p><p class="specialty mobile-only">B2B · B2C · Design systems</p></div></div>
-        <div class="profile-copy"><h1>Проектирую web-<br>и mobile-сервисы</h1><p class="specialty desktop-only">B2B · B2C · Design systems</p><p class="bio">С 2022 года создаю интерфейсы для бизнеса и пользователей</p></div>
-        <div class="contact-buttons"><button class="button primary" data-contact="telegram" disabled title="Ссылка будет добавлена">Написать в Telegram</button><button class="button secondary" data-contact="cv" disabled title="Резюме будет добавлено">Скачать CV</button></div>
-      </aside>
-      <main class="content">
+<link rel="stylesheet" href="hero.css"><script src="wave.js" defer></script><script src="app.js" defer></script></head>
+<body><a class="skip-link" href="#projects">Перейти к проектам</a><main id="top"><section class="hero" aria-label="Знакомство"><canvas id="wave" aria-hidden="true"></canvas><header class="hero-header"><a class="hero-brand" href="#top" aria-label="Анна Жир — начало">Анна Жир<span>UX/UI designer</span></a><nav aria-label="Навигация"><a href="#projects">Проекты</a><a href="#experience">Опыт</a><a href="#contacts">Контакты</a></nav></header><div class="hero-story"><div class="hero-portrait"><img src="assets/portrait.png" alt="Анна Жир" width="88" height="88"></div><div class="hero-copy" aria-live="polite" aria-atomic="true"><h1 id="hero-title">Проектирую web-<br>и mobile-сервисы</h1><p id="hero-description">С 2022 года создаю интерфейсы<br> для бизнеса и пользователей.</p></div><div class="hero-actions"><a class="button primary" href="#projects">Смотреть проекты</a><a class="button secondary" href="https://t.me/anya_zhir" target="_blank" rel="noopener">Написать в Telegram</a><a class="button secondary" href="assets/cv.pdf" download="Анна Жир — CV.pdf">Скачать CV</a></div></div><nav class="hero-controls" aria-label="Факты обо мне"><button class="hero-arrow" id="previous" aria-label="Предыдущий факт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg></button><div class="hero-dots"><button class="hero-dot active" aria-current="step" aria-label="Обо мне"></button><button class="hero-dot" aria-label="Ведение проектов"></button><button class="hero-dot" aria-label="Логика интерфейса"></button><button class="hero-dot" aria-label="Работа с системой"></button></div><button class="hero-arrow" id="next" aria-label="Следующий факт"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 7 5 5-5 5"/></svg></button></nav></section><div class="page"><div class="content">
         <section class="projects" id="projects" aria-labelledby="projects-title"><h2 id="projects-title" class="projects-heading">Проекты</h2>
-          <a class="card project" data-project="panam" href="https://annazhir.yonote.ru/share/a506f7a6-cb16-4a4b-a73e-6a503ea92295" target="_blank" rel="noopener noreferrer" aria-label="Панам Пицца — сайт доставки еды. Читать кейс в новой вкладке">
-            <p class="meta">FoodTech · Mobile first · Web · B2C</p>
-            <div class="project-copy"><h2>Панам Пицца — сайт доставки еды</h2><p>Редизайн сайта доставки еды с фокусом на мобильный интерфейс</p></div>
-            <div class="cover cover-panam"><img src="assets/panam.jpg" alt="Главная Панам Пиццы на компьютере и двух телефонах" width="2000" height="1182" fetchpriority="high"></div>
-          </a>
-          <a class="card project" data-project="harmony" href="https://annazhir.yonote.ru/share/ad5b7c97-0b1f-49ab-afc0-5b5cf8542445" target="_blank" rel="noopener noreferrer" aria-label="Мы гармония — приложение для пар. Читать кейс в новой вкладке">
-            <p class="meta">Couples app · Mobile app · B2C</p>
-            <div class="project-copy"><h2>Мы гармония — приложение для пар</h2><p>Редизайн главного экрана: приоритеты, персонализация и состояния</p></div>
-            <div class="cover cover-harmony"><picture><source media="(max-width: 760px)" srcset="assets/harmony-mobile.jpg"><img src="assets/harmony.jpg" alt="Главный экран приложения Мы гармония и его виджеты" width="1760" height="1040" loading="lazy" decoding="async"></picture></div>
-          </a>
-          <a class="card project" data-project="sewing" href="https://annazhir.yonote.ru/share/133f5a3c-df1d-4ad3-8716-1e21a9be36d5" target="_blank" rel="noopener noreferrer" aria-label="Первый швейный — интернет-магазин. Читать кейс в новой вкладке">
-            <p class="meta">E-commerce · Web · B2C</p>
-            <div class="project-copy"><h2><span class="desktop-only">Первый швейный — интернет-магазин швейной техники и аксессуаров</span><span class="mobile-only">Первый швейный — интернет-магазин</span></h2><p><span class="desktop-only">Редизайн сайта швейной техники и аксессуаров</span><span class="mobile-only">Сайт для выбора и покупки швейной техники</span></p></div>
-            <div class="cover cover-sewing"><picture><source media="(max-width: 760px)" srcset="assets/sewing-mobile.jpg"><img src="assets/sewing.jpg" alt="Интерфейсы интернет-магазина Первый швейный и карточки товаров" width="880" height="520" loading="lazy" decoding="async"></picture></div>
-          </a>
+          <a class="card project" data-project="panam" href="https://annazhir.yonote.ru/share/a506f7a6-cb16-4a4b-a73e-6a503ea92295" target="_blank" rel="noopener noreferrer" aria-label="Панам Пицца — сайт доставки еды. Читать кейс в новой вкладке"><div class="case-info"><p class="meta">FoodTech · Mobile first · Web · B2C</p><div class="project-copy"><h2>Панам Пицца — сайт доставки еды</h2><p>Редизайн сайта доставки еды с фокусом на мобильный интерфейс</p></div></div><div class="cover cover-panam"><img src="assets/panam.png" alt="Главная Панам Пиццы на компьютере и двух телефонах" width="2000" height="1182" fetchpriority="high"></div></a>
+          <a class="card project" data-project="harmony" href="https://annazhir.yonote.ru/share/ad5b7c97-0b1f-49ab-afc0-5b5cf8542445" target="_blank" rel="noopener noreferrer" aria-label="Мы гармония — приложение для пар. Читать кейс в новой вкладке"><div class="case-info"><p class="meta">Couples app · Mobile app · B2C</p><div class="project-copy"><h2>Мы гармония — приложение для пар</h2><p>Редизайн главного экрана: приоритеты, персонализация и состояния</p></div></div><div class="cover cover-harmony"><picture><source media="(max-width: 760px)" srcset="assets/harmony-mobile.png"><img src="assets/harmony.png" alt="Главный экран приложения Мы гармония и его виджеты" width="1760" height="1040" loading="lazy" decoding="async"></picture></div></a>
+          <a class="card project" data-project="sewing" href="https://annazhir.yonote.ru/share/133f5a3c-df1d-4ad3-8716-1e21a9be36d5" target="_blank" rel="noopener noreferrer" aria-label="Первый швейный — интернет-магазин. Читать кейс в новой вкладке"><div class="case-info"><p class="meta">E-commerce · Web · B2C</p><div class="project-copy"><h2><span class="desktop-only">Первый швейный — интернет-магазин</span><span class="mobile-only">Первый швейный — интернет-магазин</span></h2><p><span class="desktop-only">Редизайн сайта швейной техники и аксессуаров</span><span class="mobile-only">Сайт для выбора и покупки швейной техники</span></p></div></div><div class="cover cover-sewing"><picture><source media="(max-width: 760px)" srcset="assets/sewing-mobile.png"><img src="assets/sewing.png" alt="Интерфейсы интернет-магазина Первый швейный и карточки товаров" width="880" height="520" loading="lazy" decoding="async"></picture></div></a>
         </section>
         <section class="card concepts" aria-labelledby="concepts-title"><h2 id="concepts-title">Концепции</h2>
           <p class="sr-only" id="gallery-help">Горизонтальная галерея. Используйте прокрутку, свайп или клавиши влево и вправо.</p>
           <div class="concept-stage">
           <div class="concept-gallery" tabindex="0" role="region" aria-label="Дизайн-концепции" aria-describedby="gallery-help">
-            <button class="concept" data-image="assets/concept-1.jpg" data-caption="Концепция мобильного сервиса" aria-label="Увеличить первую концепцию"><img src="assets/concept-1.jpg" alt="Концепция мобильного сервиса: три экрана приложения" width="1600" height="1200" loading="lazy" decoding="async"></button>
+            <button class="concept" data-image="assets/concept-1.png" data-caption="Концепция мобильного сервиса" aria-label="Увеличить первую концепцию"><img src="assets/concept-1.png" alt="Концепция мобильного сервиса: три экрана приложения" width="1600" height="1200" loading="lazy" decoding="async"></button>
             <button class="concept concept-fitness" data-caption="Фитнес-виджеты · шаги и пульс" aria-label="Увеличить концепцию фитнес-виджетов">
               <span class="fitness-art" role="img" aria-label="Фитнес-виджеты: 5 687 шагов из 10 000 и график пульса">
                 <img class="fitness-runner" src="assets/fitness/runner.png" alt="" width="1024" height="1536" loading="lazy">
@@ -66,9 +41,9 @@
                 </span>
               </span>
             </button>
-            <button class="concept" data-image="assets/concept-2.jpg" data-caption="Концепция интерфейса · 02" aria-label="Увеличить вторую концепцию"><img src="assets/concept-2.jpg" alt="Вторая дизайн-концепция интерфейса" width="1600" height="1200" loading="lazy" decoding="async"></button>
-            <button class="concept" data-image="assets/concept-3.jpg" data-caption="Концепция интерфейса · 03" aria-label="Увеличить третью концепцию"><img src="assets/concept-3.jpg" alt="Третья дизайн-концепция интерфейса" width="1600" height="1200" loading="lazy" decoding="async"></button>
-            <button class="concept" data-image="assets/concept-4.jpg" data-caption="Концепция интерфейса · 04" aria-label="Увеличить четвёртую концепцию"><img src="assets/concept-4.jpg" alt="Четвёртая дизайн-концепция интерфейса" width="2020" height="1514" loading="lazy" decoding="async"></button>
+            <button class="concept" data-image="assets/concept-2.png" data-caption="Концепция интерфейса · 02" aria-label="Увеличить вторую концепцию"><img src="assets/concept-2.png" alt="Вторая дизайн-концепция интерфейса" width="1600" height="1200" loading="lazy" decoding="async"></button>
+            <button class="concept" data-image="assets/concept-3.png" data-caption="Концепция интерфейса · 03" aria-label="Увеличить третью концепцию"><img src="assets/concept-3.png" alt="Третья дизайн-концепция интерфейса" width="1600" height="1200" loading="lazy" decoding="async"></button>
+            <button class="concept" data-image="assets/concept-4.png" data-caption="Концепция интерфейса · 04" aria-label="Увеличить четвёртую концепцию"><img src="assets/concept-4.png" alt="Четвёртая дизайн-концепция интерфейса" width="2020" height="1514" loading="lazy" decoding="async"></button>
           </div>
           <button class="gallery-edge gallery-prev" type="button" aria-label="Предыдущая концепция" disabled><span aria-hidden="true">←</span></button>
           <button class="gallery-edge gallery-next" type="button" aria-label="Следующая концепция"><span aria-hidden="true">→</span></button>
@@ -81,10 +56,5 @@
             <article class="job"><div><h3>Фриланс</h3><p class="period">Апрель 2022 — октябрь 2023</p></div><p class="job-description">Вела сайты от требований и структуры до адаптивной сборки на Tilda и технической настройки</p></article>
           </div>
         </section>
-        <footer class="footer" id="contacts"><h2>Хочу делать<br>продукт<br><span>лучше</span></h2><p class="footer-caption"><span class="footer-arrow" aria-hidden="true">←</span>в вашей команде</p><div class="contact-buttons mobile-only"><button class="button primary" data-contact="telegram" disabled title="Ссылка будет добавлена">Написать в Telegram</button><button class="button secondary" data-contact="cv" disabled title="Резюме будет добавлено">Скачать CV</button></div></footer>
-      </main>
-    </div>
-  </div>
-  <dialog class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" aria-label="Закрыть просмотр">Закрыть</button><figure><img alt="" width="1600" height="1200"><figcaption id="image-caption"></figcaption></figure></dialog>
-</body>
-</html>
+        <footer class="footer" id="contacts"><canvas class="footer-wave" aria-hidden="true"></canvas><h2>Хочу делать<br>продукт<br><span>лучше</span></h2><p class="footer-caption">в вашей команде</p><div class="contact-buttons mobile-only"><button class="button primary" data-contact="telegram" disabled title="Ссылка будет добавлена">Написать в Telegram</button><button class="button secondary" data-contact="cv" disabled title="Резюме будет добавлено">Скачать CV</button></div></footer>
+      </div></div></main><dialog class="image-dialog" aria-labelledby="image-caption"><button class="dialog-close" aria-label="Закрыть просмотр">Закрыть</button><figure><img alt="" width="1600" height="1200"><figcaption id="image-caption"></figcaption></figure></dialog></body></html>

@@ -122,15 +122,29 @@
 
   const cursor=document.createElement('span');
   cursor.className='case-cursor';cursor.setAttribute('aria-hidden','true');
-  cursor.innerHTML='<img src="assets/cursor-arrow.svg" alt="" width="40" height="40">';
+  cursor.innerHTML='<img src="assets/cursor-arrow-white.svg" alt="" width="40" height="40">';
   document.body.append(cursor);
-  const hide=()=>cursor.classList.remove('is-visible');
+  const stage=document.querySelector('.concept-stage');
+  const strip=document.querySelector('.concept-gallery');
+  const hide=()=>{cursor.classList.remove('is-visible');stage?.removeAttribute('data-cursor-dir');};
   document.addEventListener('pointermove',event=>{
     if(!desktop.matches || event.pointerType!=='mouse'){hide();return;}
-    const target=event.target.closest('.project,.gallery-edge:not(:disabled)');
-    if(!target){hide();return;}
+    const project=event.target.closest('.project');
+    if(project){
+      stage?.removeAttribute('data-cursor-dir');
+      cursor.classList.add('is-project');cursor.classList.remove('is-gallery');
+      cursor.style.left=`${event.clientX}px`;cursor.style.top=`${event.clientY}px`;
+      cursor.style.setProperty('--cursor-rotation','0deg');cursor.classList.add('is-visible');return;
+    }
+    cursor.classList.remove('is-project');cursor.classList.add('is-gallery');
+    const target=event.target.closest('.concept-stage');
+    if(!target||!strip||strip.classList.contains('is-dragging')){hide();return;}
+    const rect=target.getBoundingClientRect();const x=(event.clientX-rect.left)/rect.width;
+    const direction=x<.18&&strip.scrollLeft>2?-1:x>.82&&strip.scrollLeft<strip.scrollWidth-strip.clientWidth-2?1:0;
+    if(!direction){hide();return;}
+    target.dataset.cursorDir=direction<0?'left':'right';
     cursor.style.left=`${event.clientX}px`;cursor.style.top=`${event.clientY}px`;
-    cursor.style.setProperty('--cursor-rotation',target.matches('.gallery-prev')?'-135deg':target.matches('.gallery-next')?'45deg':'0deg');
+    cursor.style.setProperty('--cursor-rotation',direction<0?'-135deg':'45deg');
     cursor.classList.add('is-visible');
   },{passive:true});
   document.addEventListener('pointerleave',hide);
